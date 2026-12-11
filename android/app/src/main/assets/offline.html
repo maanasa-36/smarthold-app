@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server not reachable</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Roboto,system-ui,sans-serif;background:#f3f5fb;color:#0f172a;padding:40px 18px;font-size:15px}
+.box{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08);max-width:480px;margin:auto}
+.ic{width:54px;height:54px;border-radius:16px;background:#fee2e2;display:grid;place-items:center;margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px}p{color:#64748b;margin:0 0 6px}ol{padding-left:20px;line-height:1.8;color:#334155}
+code{background:#eef0f8;padding:1px 6px;border-radius:5px}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font:700 15px inherit;margin-top:12px;background:#4f46e5;color:#fff}.ghost{background:#eef0f8;color:#0f172a}
+</style></head><body><div class="box">
+<div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M3 3l18 18"/></svg></div>
+<h1>Can't reach the SmartHold server</h1><p id="srv"></p>
+<ol><li>On the laptop, run <code>python smarthold_v3.py</code> and keep the black window open.</li>
+<li>Phone and laptop on the <b>same Wi-Fi</b> (or phone hotspot).</li>
+<li>The address can change when you change Wi-Fi. Check the <b>Phone app</b> line in the black window.</li></ol>
+<button class="btn" onclick="SmartHoldApp.retry()">Try again</button>
+<button class="btn ghost" onclick="SmartHoldApp.openSetup()">Change server address</button>
+</div>
+<script>try{document.getElementById('srv').textContent='Address: '+(JSON.parse(SmartHoldApp.getConfig()).server||'not set')}catch(e){}</script>
+</body></html>

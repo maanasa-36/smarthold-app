@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartHold setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Roboto,system-ui,sans-serif;background:#f3f5fb;color:#0f172a;font-size:15px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:34px 22px 60px}
+.logo{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:14px}
+h1{margin:0;font-size:26px}.hero p{margin:6px 0 0;opacity:.85}
+.box{background:#fff;margin:-38px 16px 16px;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+label{display:block;font-size:12.5px;font-weight:700;color:#64748b;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:12px;font:inherit;background:#fff;color:#0f172a}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font:700 15px inherit;margin-top:16px;background:#4f46e5;color:#fff}
+.btn.ghost{background:#eef0f8;color:#0f172a}.btn:disabled{opacity:.45}
+.msg{margin-top:12px;font-size:13.5px;padding:11px 13px;border-radius:10px;display:none}
+.ok{background:#d1fae5;color:#065f46}.bad{background:#fee2e2;color:#991b1b}
+.tip{font-size:13px;color:#64748b;line-height:1.6;margin:0 18px 30px}.tip b{color:#0f172a}
+code{background:#eef0f8;padding:1px 6px;border-radius:5px}
+</style></head><body>
+<div class="hero">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="#fff"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1>SmartHold</h1><p>Your card, protected by your phone.</p>
+</div>
+<div class="box">
+  <label for="srv">Laptop server address</label>
+  <input id="srv" inputmode="url" autocapitalize="off" placeholder="e.g. 10.42.237.238">
+  <button class="btn ghost" id="test">Check connection</button>
+  <div class="msg" id="msg"></div>
+  <label for="who">This phone belongs to</label>
+  <select id="who" disabled><option>Check the connection first</option></select>
+  <button class="btn" id="save" disabled>Save and open SmartHold</button>
+</div>
+<p class="tip">The address is shown in the black window when you run <code>python smarthold_v3.py</code>, on the line <b>Phone app: type this</b>. Your phone and laptop must be on the <b>same Wi-Fi</b> (or the phone's hotspot). After saving, allow <b>Location</b> so SmartHold can compare where your phone is with where your card is used.</p>
+<script>
+var A=window.SmartHoldApp,$=function(i){return document.getElementById(i)};
+function show(t,ok){var m=$('msg');m.textContent=t;m.className='msg '+(ok?'ok':'bad');m.style.display='block'}
+try{var c=JSON.parse(A.getConfig());if(c.server)$('srv').value=c.server.replace('http://','').replace(':5000','');}catch(e){}
+$('test').onclick=function(){
+  var v=$('srv').value.trim();if(!v){show('Type the address first',false);return}
+  $('test').textContent='Checking...';$('test').disabled=true;
+  setTimeout(function(){
+    var r={};try{r=JSON.parse(A.test(v))}catch(e){r={ok:false,error:String(e)}}
+    $('test').textContent='Check connection';$('test').disabled=false;
+    if(!r.ok){show('Could not reach the server. Is it running on the laptop, and are both on the same Wi-Fi? ('+r.error+')',false);$('who').disabled=true;$('save').disabled=true;return}
+    show('Connected to '+r.server,true);
+    var cur='';try{cur=JSON.parse(A.getConfig()).holder}catch(e){}
+    $('who').innerHTML=r.holders.map(function(h){return '<option'+(h===cur?' selected':'')+'>'+h.replace(/</g,'&lt;')+'</option>'}).join('');
+    $('who').disabled=false;$('save').disabled=false;
+  },50);
+};
+$('save').onclick=function(){A.save($('srv').value,$('who').value)};
+</script>
+</body></html>

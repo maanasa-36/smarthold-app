@@ -1,0 +1,59 @@
+SMARTHOLD ANDROID APP - HOW TO GET THE APK (free, about 10 minutes)
+====================================================================
+
+WHAT IS IN THIS FOLDER
+  smarthold_v3.py   your server (runs on the laptop, same as before, plus phone-GPS support)
+  android\          the Android app source code
+  .github\          instructions that tell GitHub to build the APK for you
+
+HOW IT WORKS
+  Laptop (server) <-- Wi-Fi -->  Phone app (owner)  +  ESP32 + RC522 (card terminal)
+  The app shows the SmartHold dashboard and sends your phone's real GPS
+  location to the laptop, so card payments are compared with where you are.
+  The laptop server must be running for the app to work.
+
+
+PART 1 - BUILD THE APK ON GITHUB
+  1. Go to github.com and create a free account (or sign in).
+  2. Top right "+"  ->  "New repository". Name: smarthold-app. Public. Click "Create repository".
+  3. Click the link "uploading an existing file".
+  4. Open this SmartHold-App folder on your laptop, select EVERYTHING inside it
+     (android, .github, smarthold_v3.py, this file) and drag it onto the GitHub page.
+     Wait until all files are listed, then click "Commit changes".
+  5. Click the "Actions" tab at the top. A job called "Build SmartHold APK" starts.
+     Wait until it shows a green tick (about 4-6 minutes).
+  6. Click the job  ->  scroll down to "Artifacts"  ->  click "SmartHold-APK".
+     A zip downloads. Unzip it: inside is SmartHold.apk
+
+  If the Actions tab is empty (the .github folder did not upload):
+     "Add file" -> "Create new file" -> name it exactly:
+        .github/workflows/build-apk.yml
+     Open .github\workflows\build-apk.yml from this folder in Notepad, copy all of it,
+     paste it into GitHub, click "Commit changes". The build then starts.
+
+  If the job shows a red cross: click it, copy the last red lines, and send them to Claude.
+
+
+PART 2 - INSTALL ON YOUR PHONE
+  1. Send SmartHold.apk to your phone (WhatsApp to yourself, Google Drive, or USB cable).
+  2. Tap it. Android asks to allow "Install unknown apps" -> Allow -> Install.
+     (If Play Protect warns, tap "More details" -> "Install anyway". It's your own app.)
+
+
+PART 3 - USE IT
+  1. On the laptop:  python C:\Users\maans\OneDrive\Desktop\fraud\smarthold_v3.py
+     The black window shows a line "Phone app: type this -> 10.x.x.x"
+  2. Phone and laptop on the SAME Wi-Fi (or connect the laptop to your phone's hotspot).
+  3. Open the SmartHold app, type that address, tap "Check connection".
+  4. Pick who the phone belongs to (e.g. Manasa M), tap "Save and open SmartHold".
+  5. Allow Location. The dark chip at the bottom shows e.g. "Manasa M - Bengaluru".
+  6. Tap that chip any time to change the server address or the owner.
+
+  If Windows asks to allow Python on the network when the server starts, click "Allow".
+  If the phone cannot connect, Windows Firewall may be blocking port 5000:
+  set your Wi-Fi as a "Private" network in Windows settings, then try again.
+
+NOTES FOR THE REPORT / VIVA
+  - Location is sent while the app is open (every 30 s or 50 m). Keep it open during the demo.
+  - The phone location is matched to the nearest city in the project's city list.
+  - Demo data only: names, PINs and history are made up. Never type a real PIN.
